@@ -177,8 +177,8 @@ Poor chunking, missing metadata, stale document indexes, or retrieval without ac
 **Security requirement:** Derive tenant and user filters from the authenticated server-side identity. Never trust a tenant ID supplied by the browser as the sole authorization check.
 
 **Detailed tutorials:**
-- [Production-Grade RAG with Java 21, Spring AI & PGVector](docs/01-rag-with-pgvector-and-ollama.md)
-- [Mastering Spring AI Advisors](docs/02-mastering-spring-ai-advisors.md)
+- [Production-Grade RAG with Java 21, Spring AI & PGVector](docs/guide_01_rag_with_pgvector_and_ollama.md)
+- [Mastering Spring AI Advisors](docs/guide_02_mastering_spring_ai_advisors.md)
 
 ---
 
@@ -223,7 +223,7 @@ Creating one unrestricted `do_anything` tool (such as `runSql` or `runShellComma
 
 **Important:** A model-generated tool call is only a request. Your application decides whether it is valid and authorized, executes it, and reports the actual result.
 
-**Detailed tutorial:** [Tool Calling in Spring AI](docs/03-tool-calling-in-spring-ai.md)
+**Detailed tutorial:** [Tool Calling in Spring AI](docs/guide_03_tool_calling_in_spring_ai.md)
 
 ---
 
