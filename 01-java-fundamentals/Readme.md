@@ -72,54 +72,86 @@ Operating-system / hardware instructions
 Program output
 ```
 
-The JVM is responsible for more than simply running instructions. Its
-major responsibilities include:
 
-1.  **Class loading:** Locates and loads required class files into the
-    runtime.
-2.  **Bytecode verification:** Checks bytecode for structural and safety
-    rules before execution.
-3.  **Memory management:** Organizes runtime memory for objects, method
-    execution, and class metadata.
-4.  **Execution:** Interprets bytecode and uses JIT compilation to turn
-    frequently executed code into optimized native machine code.
-5.  **Garbage collection:** Identifies objects that are no longer
-    reachable and reclaims their heap memory.
-6.  **Thread management and synchronization:** Provides runtime support
-    for Java threads and monitors.
+## 1.3 JVM Runtime Memory Areas
 
-##### Main JVM runtime memory areas
+The JVM divides runtime memory into different areas to manage objects, method execution, class metadata, and thread-level operations. Each memory area has a specific purpose during program execution.
 
-  -----------------------------------------------------------------------
-  Memory area             Purpose                 Example
-  ----------------------- ----------------------- -----------------------
-  Heap                    Stores objects and      `new Employee()`
-                          arrays; shared by       
-                          threads                 
+### JVM Memory Architecture
 
-  Java Stack              Each thread has its own A method's local
-                          stack of method frames, `int count`
-                          local variables, and    
-                          intermediate results    
+```mermaid
+flowchart TD
+    A["JVM Runtime Memory"] --> B["Shared Memory Areas"]
+    A --> C["Per-Thread Memory Areas"]
 
-  Method Area             Logical JVM area for    Class metadata and
-                          class-level structures  method information
-                          and runtime metadata    
+    B --> D["Heap"]
+    B --> E["Method Area"]
 
-  Runtime Constant Pool   Per-class runtime       String and method
-                          representation of       references
-                          constants and symbolic  
-                          references              
+    E --> F["Runtime Constant Pool"]
 
-  PC Register             Each thread tracks the  Current bytecode
-                          current JVM instruction instruction
-                          being executed          
+    C --> G["Java Stack"]
+    C --> H["PC Register"]
+    C --> I["Native Method Stack"]
 
-  Native Method Stack     Supports execution of   JNI/native calls
-                          native methods,         
-                          depending on JVM        
-                          implementation          
-  -----------------------------------------------------------------------
+    D --> J["Objects and Arrays"]
+    E --> K["Class Metadata"]
+    F --> L["Constants and Symbolic References"]
+    G --> M["Stack Frames, Local Variables, Method Execution"]
+    H --> N["Current JVM Instruction"]
+    I --> O["Native Method Execution"]
+
+    style A fill:#1e3a5f,color:#ffffff
+    style B fill:#dbeafe,color:#111827
+    style C fill:#dcfce7,color:#111827
+```
+
+### JVM Memory Areas and Their Purpose
+
+| Memory Area | Purpose | Example |
+|---|---|---|
+| **Heap** | Stores objects and arrays. Shared by all threads. | `new Employee()` |
+| **Java Stack** | Each thread has its own stack containing method frames, local variables, and intermediate results. | Method call, `int count` |
+| **Method Area** | Logical JVM memory area that stores class metadata, method information, and runtime structures. Shared by threads. | Class metadata, method definitions |
+| **Runtime Constant Pool** | Per-class or per-interface runtime structure containing constants and symbolic references. | String literals, method and field references |
+| **PC Register** | Each thread has its own Program Counter (PC) register that tracks the current JVM instruction being executed. | Current bytecode instruction |
+| **Native Method Stack** | Supports execution of native methods implemented outside Java, typically using JNI. | Native C/C++ method execution |
+
+### Memory Areas: Shared vs Per-Thread
+
+```mermaid
+flowchart LR
+    A["JVM Process"] --> B["Shared Areas"]
+    A --> C["Thread 1"]
+    A --> D["Thread 2"]
+
+    B --> E["Heap"]
+    B --> F["Method Area"]
+    F --> G["Runtime Constant Pool"]
+
+    C --> H["Java Stack"]
+    C --> I["PC Register"]
+    C --> J["Native Method Stack"]
+
+    D --> K["Java Stack"]
+    D --> L["PC Register"]
+    D --> M["Native Method Stack"]
+
+    style B fill:#dbeafe,color:#111827
+    style C fill:#dcfce7,color:#111827
+    style D fill:#dcfce7,color:#111827
+```
+
+### Key Points to Remember
+
+- **Heap:** Objects and arrays are allocated here; shared across threads.
+- **Java Stack:** Each thread has its own stack containing method execution frames.
+- **Method Area:** Stores class-level metadata and runtime structures.
+- **Runtime Constant Pool:** Part of the Method Area in the JVM specification.
+- **PC Register:** Tracks the current JVM instruction for each thread.
+- **Native Method Stack:** Supports native method execution.
+
+**Interview Tip:** Heap and Method Area are shared JVM memory areas, while Java Stack, PC Register, and Native Method Stack are associated with individual threads.
+
 
 **Practical example:**
 
