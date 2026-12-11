@@ -119,27 +119,42 @@ flowchart TD
 ### Memory Areas: Shared vs Per-Thread
 
 ```mermaid
-flowchart LR
-    A["JVM Process"] --> B["Shared Areas"]
-    A --> C["Thread 1"]
-    A --> D["Thread 2"]
+flowchart TD
+    A["JVM Runtime Memory"]
 
-    B --> E["Heap"]
-    B --> F["Method Area"]
-    F --> G["Runtime Constant Pool"]
+    A --> B["Shared Memory Areas"]
+    A --> C["Per-Thread Memory Areas"]
 
-    C --> H["Java Stack"]
-    C --> I["PC Register"]
-    C --> J["Native Method Stack"]
+    B --> D["Heap"]
+    B --> E["Method Area"]
+    E --> F["Runtime Constant Pool"]
 
-    D --> K["Java Stack"]
-    D --> L["PC Register"]
-    D --> M["Native Method Stack"]
+    C --> G["Thread 1"]
+    C --> H["Thread 2"]
 
+    G --> I["Java Stack"]
+    G --> J["PC Register"]
+    G --> K["Native Method Stack"]
+
+    H --> L["Java Stack"]
+    H --> M["PC Register"]
+    H --> N["Native Method Stack"]
+
+    D --> O["Objects and Arrays"]
+    E --> P["Class Metadata and Method Information"]
+    F --> Q["Constants and Symbolic References"]
+
+    I --> R["Stack Frames and Local Variables"]
+    J --> S["Current JVM Instruction"]
+    K --> T["Native Method Execution"]
+
+    L --> U["Stack Frames and Local Variables"]
+    M --> V["Current JVM Instruction"]
+    N --> W["Native Method Execution"]
+
+    style A fill:#1e3a5f,color:#ffffff
     style B fill:#dbeafe,color:#111827
     style C fill:#dcfce7,color:#111827
-    style D fill:#dcfce7,color:#111827
-```
 
 ### Key Points to Remember
 
