@@ -114,9 +114,11 @@ flowchart TD
 | **Runtime Constant Pool** | Per-class or per-interface runtime structure containing constants and symbolic references. | String literals, method and field references |
 | **PC Register** | Each thread has its own Program Counter (PC) register that tracks the current JVM instruction being executed. | Current bytecode instruction |
 | **Native Method Stack** | Supports the execution of native methods implemented in languages such as C/C++. JNI (Java Native Interface) acts as a bridge between Java code and native libraries. | Calling a native C/C++ method through JNI using platform-specific libraries such as `.dll` (Windows) or `.so` (Linux). |
+```
+
 **Interview Tip:** Heap and Method Area are shared JVM memory areas, while Java Stack, PC Register, and Native Method Stack are associated with individual threads.
 
-
+```
 **Practical example:**
 
 ``` java
