@@ -104,65 +104,16 @@ flowchart TD
     style B fill:#dbeafe,color:#111827
     style C fill:#dcfce7,color:#111827
 ```
+ ### 1.3.2 JVM Memory Areas and Their Purpose
 
-
-### 1.3.1 JVM Memory Architecture
-
-The JVM runtime memory is divided into shared and per-thread memory areas. These areas manage object storage, class metadata, method execution, and native operations.
-
-```mermaid
-flowchart TD
-    A["JVM Runtime Memory"]
-
-    A --> B["Shared Memory Areas"]
-    A --> C["Per-Thread Memory Areas"]
-
-    subgraph SHARED["Shared Across All Threads"]
-        B --> D["Heap"]
-        B --> E["Method Area"]
-        E --> F["Runtime Constant Pool"]
-
-        D --> D1["Objects and Arrays"]
-        E --> E1["Class Metadata"]
-        F --> F1["Constants and Symbolic References"]
-    end
-
-    subgraph THREAD1["Thread 1"]
-        C --> G["Java Stack"]
-        C --> H["PC Register"]
-        C --> I["Native Method Stack"]
-
-        G --> G1["Stack Frames"]
-        H --> H1["Current Bytecode Instruction"]
-        I --> I1["Native Method Execution"]
-    end
-
-    subgraph THREAD2["Thread 2"]
-        C --> J["Java Stack"]
-        C --> K["PC Register"]
-        C --> L["Native Method Stack"]
-    end
-```
-
-### Memory Area Responsibilities
-
-| Memory Area | Scope | Main Responsibility |
+| Memory Area | Purpose | Example |
 |---|---|---|
-| Heap | Shared | Stores objects and arrays. |
-| Method Area | Shared | Stores class metadata and runtime structures. |
-| Runtime Constant Pool | Per-class structure within Method Area | Stores constants and symbolic references. |
-| Java Stack | Per-thread | Stores method frames, local variables, and intermediate results. |
-| PC Register | Per-thread | Tracks the current JVM instruction. |
-| Native Method Stack | Per-thread | Supports native method execution. |
-
-### Important Concepts
-
-- **Shared Memory:** Heap and Method Area are shared among JVM threads.
-- **Thread Isolation:** Each thread maintains its own Java Stack and PC Register.
-- **Object Storage:** Objects are generally allocated on the Heap.
-- **Method Execution:** Each method invocation creates a stack frame.
-- **Native Integration:** JNI (Java Native Interface) allows Java code to interact with native libraries such as `.dll` and `.so` files.
-```
+| **Heap** | Stores objects and arrays. Shared by all threads. | `new Employee()` |
+| **Java Stack** | Each thread has its own stack containing method frames, local variables, and intermediate results. | Method call, `int count` |
+| **Method Area** | Logical JVM memory area that stores class metadata, method information, and runtime structures. Shared by threads. | Class metadata, method definitions |
+| **Runtime Constant Pool** | Per-class or per-interface runtime structure containing constants and symbolic references. | String literals, method and field references |
+| **PC Register** | Each thread has its own Program Counter (PC) register that tracks the current JVM instruction being executed. | Current bytecode instruction |
+| **Native Method Stack** | Supports the execution of native methods implemented in languages such as C/C++. JNI (Java Native Interface) acts as a bridge between Java code and native libraries. | Calling a native C/C++ method through JNI using platform-specific libraries such as `.dll` (Windows) or `.so` (Linux). |
 **Interview Tip:** Heap and Method Area are shared JVM memory areas, while Java Stack, PC Register, and Native Method Stack are associated with individual threads.
 
 
