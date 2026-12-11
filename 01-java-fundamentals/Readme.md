@@ -114,7 +114,7 @@ flowchart TD
 | **Method Area** | Logical JVM memory area that stores class metadata, method information, and runtime structures. Shared by threads. | Class metadata, method definitions |
 | **Runtime Constant Pool** | Per-class or per-interface runtime structure containing constants and symbolic references. | String literals, method and field references |
 | **PC Register** | Each thread has its own Program Counter (PC) register that tracks the current JVM instruction being executed. | Current bytecode instruction |
-| **Native Method Stack** | Supports execution of native methods implemented outside Java, typically using JNI. | Native C/C++ method execution |
+| **Native Method Stack** | Supports execution of native methods implemented outside Java, typically using JNI. | Native C/C++ method execution (like .dll files on Windows or .so files on Linux) |
 
 ### Memory Areas: Shared vs Per-Thread
 
