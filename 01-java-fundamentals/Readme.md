@@ -27,50 +27,17 @@ compiled, deployed, and operated today.
 
 ### 1.2 Java Features and Benefits
 
-  -----------------------------------------------------------------------
-  Feature                             What it means in practice
-  ----------------------------------- -----------------------------------
-  Platform-independent                Java source is compiled into
-                                      bytecode. A compatible JVM can run
-                                      that bytecode on different
-                                      operating systems.
-
-  Object-oriented                     Applications can model business
-                                      concepts using classes, objects,
-                                      interfaces, and composition.
-
-  Strongly and statically typed       Types are checked by the compiler,
-                                      helping catch many mistakes before
-                                      runtime.
-
-  Automatic memory management         The garbage collector reclaims heap
-                                      memory occupied by objects that are
-                                      no longer reachable.
-
-  Robust                              Exception handling, type checking,
-                                      and runtime checks help build
-                                      reliable applications.
-
-  Secure                              The platform provides bytecode
-                                      verification, access controls, and
-                                      security-related APIs. Application
-                                      security still depends on good
-                                      design and configuration.
-
-  Multithreaded                       Java provides threads, concurrency
-                                      utilities, executors, and
-                                      synchronization tools.
-
-  High-performance                    The JVM can profile running code
-                                      and use Just-In-Time (JIT)
-                                      compilation to optimize frequently
-                                      executed code.
-
-  Rich ecosystem                      Frameworks such as Spring, build
-                                      tools such as Maven and Gradle, and
-                                      mature libraries speed up
-                                      development.
-  -----------------------------------------------------------------------
+| Feature | What it means in practice |
+|---|---|
+| **Platform-independent** | Java source code is compiled into bytecode (`.class` files). A compatible JVM can run that bytecode on different operating systems. |
+| **Object-oriented** | Applications can model business concepts using classes, objects, interfaces, and composition. |
+| **Strongly and statically typed** | Types are checked by the compiler, helping catch many mistakes before runtime. |
+| **Automatic memory management** | The Garbage Collector (GC) reclaims heap memory occupied by objects that are no longer reachable. |
+| **Robust** | Exception handling, type checking, and runtime checks help build reliable applications. |
+| **Secure** | Java provides bytecode verification, access controls, and security-related APIs. Application security also depends on good design and configuration. |
+| **Multithreaded** | Java provides threads, concurrency utilities, executors, and synchronization tools. |
+| **High-performance** | The JVM can profile running code and use Just-In-Time (JIT) compilation to optimize frequently executed code. |
+| **Rich ecosystem** | Frameworks such as Spring, build tools such as Maven and Gradle, and mature libraries speed up application development. |
 
 **Important:** "Write once, run anywhere" does not mean every Java
 application is automatically portable. Applications can still depend on
