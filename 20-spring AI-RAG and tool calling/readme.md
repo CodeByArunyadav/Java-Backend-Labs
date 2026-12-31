@@ -273,7 +273,6 @@ Using one powerful shared service account for every user. If the assistant can a
 **Rule:** The model must never be the authority that decides whether a user is allowed to access data. Backend authorization is the authority.
 
 ---
-
 ## Layer 06 — Guardrails
 
 ### What it is
@@ -310,7 +309,7 @@ Assuming a classifier or keyword filter makes prompt injection impossible. Guard
 
 ---
 
-##layer-07-cache--model-router
+## Layer 07 — Cache + Model Router
 
 ### What it is
 Caching can avoid repeating expensive work. A model router can send simpler requests to a lower-cost model and reserve more capable models for tasks that need them.
@@ -346,7 +345,7 @@ Caching private answers globally. For example, a user's leave balance or salary-
 
 ---
 
-#layer-08-observability--evaluations
+## Layer 08 — Observability + evaluations
 ### What it is
 Observability explains what happened during an AI request. Evaluations help determine whether the system's answers and behavior are good enough to release.
 
