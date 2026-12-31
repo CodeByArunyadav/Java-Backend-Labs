@@ -442,7 +442,7 @@ Detailed guides are located in the `docs/` directory and follow a progressive le
 | :--- | :--- | :--- | :--- |
 | 01 | [Production-Grade RAG with Java 21, Spring AI & PGVector](docs/01-rag-with-pgvector-and-ollama.md) | Windows setup, Ollama, embeddings, PGVector, chunking, and RAG API | Available |
 | 02 | [Mastering Spring AI Advisors](docs/02-mastering-spring-ai-advisors.md) | Advisor chain, chat memory, `QuestionAnswerAdvisor`, safeguards, and token tracking | Available |
-| 03 | [Tool Calling in Spring AI](docs/03-tool-calling-in-spring-ai.md) | REPL execution loop, `@Tool` & `@ToolParam`, Human-in-the-Loop, and security | Available |
+| 03 | [Tool Calling in Spring AI](docs//mechanics-of-generative-ai.md) | REPL execution loop, `@Tool` & `@ToolParam`, Human-in-the-Loop, and security | Available |
 | 04 | MCP with Java and Spring AI | External tool exposure, validation, and authorization | Planned |
 | 05 | Spring Security for Company AI | OAuth2, JWT, RBAC, and tenant isolation | Planned |
 | 06 | AI Guardrails | Prompt injection, PII handling, and output validation | Planned |
