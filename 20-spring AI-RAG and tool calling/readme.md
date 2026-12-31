@@ -22,7 +22,7 @@ A demo can start with one API call. A production-ready company assistant needs m
 | **05** | [RBAC + OAuth2](#layer-05-rbac--oauth2) | Ensures users can only access permitted data and actions |
 | **06** | [Guardrails](#layer-06-guardrails) | Reduces prompt-injection, unsafe output, and sensitive-data risks |
 | **07** | [Cache + Model Router](#layer-07-cache--model-router) | Controls latency and model usage cost |
-| **08** | [Observability + Evaluations](#layer-08-observability--evaluations) | Makes behavior measurable, traceable, and testable |
+| **08** | [Observability + Evaluations](#Layer-08-observability--evaluations) | Makes behavior measurable, traceable, and testable |
 | **09** | [Repository Learning Resources](#repository-learning-resources) | Provides documentation, tutorials, and practical learning materials |
 
 ### End-to-end request flow
@@ -345,7 +345,7 @@ Caching private answers globally. For example, a user's leave balance or salary-
 
 ---
 
-## Layer 08 — Observability + evaluations
+## Layer-08-observability--evaluations
 ### What it is
 Observability explains what happened during an AI request. Evaluations help determine whether the system's answers and behavior are good enough to release.
 
