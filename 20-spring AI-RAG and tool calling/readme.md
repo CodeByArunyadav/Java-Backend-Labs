@@ -88,7 +88,7 @@ Treating the first successful API call as the finished product. A demo may work 
 
 ---
 
-## Layer 02 — System prompt
+## Layer 02 — System Prompt
 
 ### What it is
 A system prompt provides the assistant's role, task context, response style, and behavioral instructions.
@@ -129,7 +129,6 @@ Your responsibilities:
 Putting passwords, API keys, or access-control rules in a prompt. A prompt is an instruction to a model, not a security boundary. Enforce permissions in backend code.
 
 ---
-
 ## Layer 03 — RAG: Retrieval-Augmented Generation
 
 ### What it is
