@@ -13,17 +13,17 @@ The goal is not just to build a chatbot that responds to questions. The goal is 
 ## The 8-layer architecture
 
 A demo can start with one API call. A production-ready company assistant needs more: identity, knowledge retrieval, controlled actions, safety, cost management, and measurable quality.
-
 | Layer | Component | What it solves |
 | :--- | :--- | :--- |
-| **01** | **(#Model API)** | Connects the application to an LLM |
-| **02** | **System prompt** | Defines the assistant's role, behavior, and response rules |
-| **03** | **RAG** | Grounds answers in company documents and knowledge |
-| **04** | **MCP tools** | Lets the assistant request controlled actions in external systems |
-| **05** | **RBAC + OAuth2** | Ensures users can only access permitted data and actions |
-| **06** | **Guardrails** | Reduces prompt-injection, unsafe output, and sensitive-data risks |
-| **07** | **Cache + model router** | Controls latency and model usage cost |
-| **08** | **Observability + evaluations** | Makes behavior measurable, traceable, and testable |
+| **01** | [Model API](#layer-01-model-api) | Connects the application to an LLM |
+| **02** | [System Prompt](#layer-02-system-prompt) | Defines the assistant's role, behavior, and response rules |
+| **03** | [RAG](#layer-03-rag-retrieval-augmented-generation) | Grounds answers in company documents and knowledge |
+| **04** | [MCP & Tool Calling](#layer-04-mcp--tool-calling) | Lets the assistant request controlled actions in external systems |
+| **05** | [RBAC + OAuth2](#layer-05-rbac--oauth2) | Ensures users can only access permitted data and actions |
+| **06** | [Guardrails](#layer-06-guardrails) | Reduces prompt-injection, unsafe output, and sensitive-data risks |
+| **07** | [Cache + Model Router](#layer-07-cache--model-router) | Controls latency and model usage cost |
+| **08** | [Observability + Evaluations](#layer-08-observability--evaluations) | Makes behavior measurable, traceable, and testable |
+| **09** | [Repository Learning Resources](#repository-learning-resources) | Provides documentation, tutorials, and practical learning materials |
 
 ### End-to-end request flow
 
@@ -57,7 +57,7 @@ flowchart TD
 
 ---
 
-## Layer 01 — #Model API
+## Layer 01 — Model API
 
 ### What it is
 The application sends a user's message to a hosted or self-hosted language model and returns the generated response.
