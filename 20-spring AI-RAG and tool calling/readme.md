@@ -15,16 +15,17 @@ The goal is not just to build a chatbot that responds to questions. The goal is 
 A demo can start with one API call. A production-ready company assistant needs more: identity, knowledge retrieval, controlled actions, safety, cost management, and measurable quality.
 | Layer | Component | What it solves |
 | :--- | :--- | :--- |
-| **01** | [Model API](#Layer-01-model-api) | Connects the application to an LLM |
-| **02** | [System Prompt](#Layer-02-system-prompt) | Defines the assistant's role, behavior, and response rules |
-| **03** | [RAG](#Layer-03-rag-retrieval-augmented-generation) | Grounds answers in company documents and knowledge |
-| **04** | [MCP & Tool Calling](#Layer-04-mcp--tool-calling) | Lets the assistant request controlled actions in external systems |
-| **05** | [RBAC + OAuth2](#Layer-05-rbac--oauth2) | Ensures users can only access permitted data and actions |
-| **06** | [Guardrails](#Layer-06-guardrails) | Reduces prompt-injection, unsafe output, and sensitive-data risks |
-| **07** | [Cache + Model Router](#Layer-07-cache--model-router) | Controls latency and model usage cost |
-| **08** | [Observability + Evaluations](#Layer-08-observability--evaluations) | Makes behavior measurable, traceable, and testable |
-| **09** | [Repository Learning Resources](#repository-learning-resources) | Provides documentation, tutorials, and practical learning materials |
-| **10** | [Embeddings And Vector Search](docs/embeddings-and-vector-search.md) | An embedding converts text into a vector (a list of numbers) that represents its semantic meaning. |
+| **01** | [Model API](#Layer-01-Model-Api) | Connects the application to an LLM |
+| **02** | [Embeddings And Vector Search](docs/embeddings-and-vector-search.md) | An embedding converts text into a vector (a list of numbers) that represents its semantic meaning. |
+| **03** | [System Prompt](#Layer-03-System-Prompt) | Defines the assistant's role, behavior, and response rules |
+| **04** | [RAG](#Layer-04-RAG-Retrieval-Augmented-Generation) | Grounds answers in company documents and knowledge |
+| **05** | [MCP & Tool Calling](#Layer-05-MCP--Tool-Calling) | Lets the assistant request controlled actions in external systems |
+| **06** | [RBAC + OAuth2](#Layer-06-RBAC--Oauth2) | Ensures users can only access permitted data and actions |
+| **07** | [Guardrails](#Layer-07-Guardrails) | Reduces prompt-injection, unsafe output, and sensitive-data risks |
+| **08** | [Cache + Model Router](#Layer-08-Cache--Model-Router) | Controls latency and model usage cost |
+| **09** | [Observability + Evaluations](#Layer-09-Observability--Evaluations) | Makes behavior measurable, traceable, and testable |
+| **10** | [Repository Learning Resources](#repository-learning-resources) | Provides documentation, tutorials, and practical learning materials |
+ 
 
 ### End-to-end request flow
 
@@ -89,7 +90,7 @@ Treating the first successful API call as the finished product. A demo may work 
 
 ---
 
-## Layer-02-system-prompt
+## Layer-03-System-Prompt
 
 ### What it is
 A system prompt provides the assistant's role, task context, response style, and behavioral instructions.
@@ -130,7 +131,7 @@ Your responsibilities:
 Putting passwords, API keys, or access-control rules in a prompt. A prompt is an instruction to a model, not a security boundary. Enforce permissions in backend code.
 
 ---
-## Layer-03-rag-retrieval-augmented-generation
+## Layer-04-RAG-Retrieval-Augmented-Generation
 
 ### What it is
 RAG retrieves relevant parts of your own documents and supplies them to the model with the user's question. This helps the assistant answer using company knowledge rather than relying only on model training.
@@ -184,7 +185,7 @@ Poor chunking, missing metadata, stale document indexes, or retrieval without ac
 
 ---
 
-## Layer-04-mcp--tool-calling
+## Layer-05-MCP--Tool-Calling
 
 ### What it is
 Tools (and the Model Context Protocol, MCP) provide a standard way for AI applications to discover and interact with functions and external systems. RAG helps the assistant find information; tools allow it to request live data and controlled actions.
@@ -229,7 +230,7 @@ Creating one unrestricted `do_anything` tool (such as `runSql` or `runShellComma
 
 ---
 
-## Layer-05-rbac--oauth2
+## Layer-06-RBAC--Oauth2
 
 ### What it is
 Role-Based Access Control (RBAC) determines what an authenticated user is allowed to see and do. OAuth2-based identity and authorization flows allow the application to establish and propagate trusted identity and delegated access where supported.
@@ -274,7 +275,7 @@ Using one powerful shared service account for every user. If the assistant can a
 **Rule:** The model must never be the authority that decides whether a user is allowed to access data. Backend authorization is the authority.
 
 ---
-## Layer-06-guardrails
+## Layer-07-Guardrails
 
 ### What it is
 Guardrails are checks around model input, retrieved content, tool execution, and model output. They reduce risks such as prompt injection, sensitive-data exposure, unsafe responses, and invalid tool arguments.
@@ -310,7 +311,7 @@ Assuming a classifier or keyword filter makes prompt injection impossible. Guard
 
 ---
 
-## Layer-07-cache--model-router
+## Layer-08-Cache--Model-Router
 
 ### What it is
 Caching can avoid repeating expensive work. A model router can send simpler requests to a lower-cost model and reserve more capable models for tasks that need them.
@@ -346,7 +347,7 @@ Caching private answers globally. For example, a user's leave balance or salary-
 
 ---
 
-## Layer-08-observability--evaluations
+## Layer-09-Observability--Evaluations
 ### What it is
 Observability explains what happened during an AI request. Evaluations help determine whether the system's answers and behavior are good enough to release.
 
