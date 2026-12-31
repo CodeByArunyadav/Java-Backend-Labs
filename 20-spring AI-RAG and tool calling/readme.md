@@ -1,4 +1,6 @@
-# Company AI — Building Production-Ready AI with Java & Spring AI
+# Company AI — Building Production-Ready AI with Java & Spring AI (Generative AI)
+
+📘 **Learning Material:** [The Mechanics of Generative AI](docs/mechanics-of-generative-ai.md)
 
 > **From one model API call to a secure, context-aware, tool-enabled enterprise AI assistant.**
 
