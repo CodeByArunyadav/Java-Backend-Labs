@@ -24,6 +24,7 @@ A demo can start with one API call. A production-ready company assistant needs m
 | **07** | [Cache + Model Router](#Layer-07-cache--model-router) | Controls latency and model usage cost |
 | **08** | [Observability + Evaluations](#Layer-08-observability--evaluations) | Makes behavior measurable, traceable, and testable |
 | **09** | [Repository Learning Resources](#repository-learning-resources) | Provides documentation, tutorials, and practical learning materials |
+| **10** | [Embeddings And Vector Search](docs/embeddings-and-vector-search.md) | An embedding converts text into a vector (a list of numbers) that represents its semantic meaning. |
 
 ### End-to-end request flow
 
