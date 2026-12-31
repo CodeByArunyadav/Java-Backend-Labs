@@ -59,7 +59,7 @@ flowchart TD
 
 ---
 
-## Layer-01-model-api
+## Layer-01-Model-Api
 
 ### What it is
 The application sends a user's message to a hosted or self-hosted language model and returns the generated response.
