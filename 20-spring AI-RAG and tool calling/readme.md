@@ -346,7 +346,7 @@ Caching private answers globally. For example, a user's leave balance or salary-
 
 ---
 
-##layer-08-observability--evaluations
+#layer-08-observability--evaluations
 ### What it is
 Observability explains what happened during an AI request. Evaluations help determine whether the system's answers and behavior are good enough to release.
 
