@@ -15,13 +15,13 @@ The goal is not just to build a chatbot that responds to questions. The goal is 
 A demo can start with one API call. A production-ready company assistant needs more: identity, knowledge retrieval, controlled actions, safety, cost management, and measurable quality.
 | Layer | Component | What it solves |
 | :--- | :--- | :--- |
-| **01** | [Model API](#layer-01-model-api) | Connects the application to an LLM |
-| **02** | [System Prompt](#layer-02-system-prompt) | Defines the assistant's role, behavior, and response rules |
-| **03** | [RAG](#layer-03-rag-retrieval-augmented-generation) | Grounds answers in company documents and knowledge |
-| **04** | [MCP & Tool Calling](#layer-04-mcp--tool-calling) | Lets the assistant request controlled actions in external systems |
-| **05** | [RBAC + OAuth2](#layer-05-rbac--oauth2) | Ensures users can only access permitted data and actions |
-| **06** | [Guardrails](#layer-06-guardrails) | Reduces prompt-injection, unsafe output, and sensitive-data risks |
-| **07** | [Cache + Model Router](#layer-07-cache--model-router) | Controls latency and model usage cost |
+| **01** | [Model API](#Layer-01-model-api) | Connects the application to an LLM |
+| **02** | [System Prompt](#Layer-02-system-prompt) | Defines the assistant's role, behavior, and response rules |
+| **03** | [RAG](#Layer-03-rag-retrieval-augmented-generation) | Grounds answers in company documents and knowledge |
+| **04** | [MCP & Tool Calling](#Layer-04-mcp--tool-calling) | Lets the assistant request controlled actions in external systems |
+| **05** | [RBAC + OAuth2](#Layer-05-rbac--oauth2) | Ensures users can only access permitted data and actions |
+| **06** | [Guardrails](#Layer-06-guardrails) | Reduces prompt-injection, unsafe output, and sensitive-data risks |
+| **07** | [Cache + Model Router](#Layer-07-cache--model-router) | Controls latency and model usage cost |
 | **08** | [Observability + Evaluations](#Layer-08-observability--evaluations) | Makes behavior measurable, traceable, and testable |
 | **09** | [Repository Learning Resources](#repository-learning-resources) | Provides documentation, tutorials, and practical learning materials |
 
@@ -57,7 +57,7 @@ flowchart TD
 
 ---
 
-## Layer 01 — Model API
+## Layer-01-model-api
 
 ### What it is
 The application sends a user's message to a hosted or self-hosted language model and returns the generated response.
@@ -88,7 +88,7 @@ Treating the first successful API call as the finished product. A demo may work 
 
 ---
 
-## Layer 02 — System Prompt
+## Layer-02-system-prompt
 
 ### What it is
 A system prompt provides the assistant's role, task context, response style, and behavioral instructions.
@@ -129,7 +129,7 @@ Your responsibilities:
 Putting passwords, API keys, or access-control rules in a prompt. A prompt is an instruction to a model, not a security boundary. Enforce permissions in backend code.
 
 ---
-## Layer 03 — RAG: Retrieval-Augmented Generation
+## Layer-03-rag-retrieval-augmented-generation
 
 ### What it is
 RAG retrieves relevant parts of your own documents and supplies them to the model with the user's question. This helps the assistant answer using company knowledge rather than relying only on model training.
@@ -183,7 +183,7 @@ Poor chunking, missing metadata, stale document indexes, or retrieval without ac
 
 ---
 
-## Layer 04 — MCP & Tool Calling
+## Layer-04-mcp--tool-calling
 
 ### What it is
 Tools (and the Model Context Protocol, MCP) provide a standard way for AI applications to discover and interact with functions and external systems. RAG helps the assistant find information; tools allow it to request live data and controlled actions.
@@ -228,7 +228,7 @@ Creating one unrestricted `do_anything` tool (such as `runSql` or `runShellComma
 
 ---
 
-## Layer 05 — RBAC + OAuth2
+## Layer-05-rbac--oauth2
 
 ### What it is
 Role-Based Access Control (RBAC) determines what an authenticated user is allowed to see and do. OAuth2-based identity and authorization flows allow the application to establish and propagate trusted identity and delegated access where supported.
@@ -273,7 +273,7 @@ Using one powerful shared service account for every user. If the assistant can a
 **Rule:** The model must never be the authority that decides whether a user is allowed to access data. Backend authorization is the authority.
 
 ---
-## Layer 06 — Guardrails
+## Layer-06-guardrails
 
 ### What it is
 Guardrails are checks around model input, retrieved content, tool execution, and model output. They reduce risks such as prompt injection, sensitive-data exposure, unsafe responses, and invalid tool arguments.
@@ -309,7 +309,7 @@ Assuming a classifier or keyword filter makes prompt injection impossible. Guard
 
 ---
 
-## Layer 07 — Cache + Model Router
+## Layer-07-cache--model-router
 
 ### What it is
 Caching can avoid repeating expensive work. A model router can send simpler requests to a lower-cost model and reserve more capable models for tasks that need them.
