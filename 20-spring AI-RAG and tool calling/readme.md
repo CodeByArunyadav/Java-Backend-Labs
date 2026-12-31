@@ -16,7 +16,7 @@ A demo can start with one API call. A production-ready company assistant needs m
 
 | Layer | Component | What it solves |
 | :--- | :--- | :--- |
-| **01** | **Model API** | Connects the application to an LLM |
+| **01** | **(#Model API)** | Connects the application to an LLM |
 | **02** | **System prompt** | Defines the assistant's role, behavior, and response rules |
 | **03** | **RAG** | Grounds answers in company documents and knowledge |
 | **04** | **MCP tools** | Lets the assistant request controlled actions in external systems |
@@ -57,7 +57,7 @@ flowchart TD
 
 ---
 
-## Layer 01 — Model API
+## Layer 01 — #Model API
 
 ### What it is
 The application sends a user's message to a hosted or self-hosted language model and returns the generated response.
@@ -442,7 +442,7 @@ Detailed guides are located in the `docs/` directory and follow a progressive le
 | :--- | :--- | :--- | :--- |
 | 01 | [Production-Grade RAG with Java 21, Spring AI & PGVector](docs/01-rag-with-pgvector-and-ollama.md) | Windows setup, Ollama, embeddings, PGVector, chunking, and RAG API | Available |
 | 02 | [Mastering Spring AI Advisors](docs/02-mastering-spring-ai-advisors.md) | Advisor chain, chat memory, `QuestionAnswerAdvisor`, safeguards, and token tracking | Available |
-| 03 | [Tool Calling in Spring AI](docs//mechanics-of-generative-ai.md) | REPL execution loop, `@Tool` & `@ToolParam`, Human-in-the-Loop, and security | Available |
+| 03 | [Tool Calling in Spring AI](docs/guide_03_tool_calling_in_spring_ai.md) | REPL execution loop, `@Tool` & `@ToolParam`, Human-in-the-Loop, and security | Available |
 | 04 | MCP with Java and Spring AI | External tool exposure, validation, and authorization | Planned |
 | 05 | Spring Security for Company AI | OAuth2, JWT, RBAC, and tenant isolation | Planned |
 | 06 | AI Guardrails | Prompt injection, PII handling, and output validation | Planned |
